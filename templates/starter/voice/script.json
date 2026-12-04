@@ -1,0 +1,1 @@
+{ "lead": 0.25, "tail": 1.2, "lines": [ { "id": "place", "text": "In 1849, a shop clerk in a small town had an idea.", "say": "In eighteen forty-nine, a shop clerk in a small town had an idea.", "after": 0.25 }, { "id": "idea", "text": "He wrote it down before closing time.", "after": 0.25 }, { "id": "today", "text": "Today, people still use it every day." } ] }

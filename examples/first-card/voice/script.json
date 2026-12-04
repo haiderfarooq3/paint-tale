@@ -1,0 +1,85 @@
+{
+ "lead": 0.25,
+ "tail": 1.3,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "In 1843, one busy man in London had a problem.",
+   "say": "In eighteen forty-three, one busy man in London had a problem.",
+   "after": 0.2,
+   "file": "hook.wav"
+  },
+  {
+   "id": "post",
+   "text": "Henry Cole had helped start the Penny Post, so a letter could go anywhere in Britain for a penny.",
+   "after": 0.2,
+   "file": "post.wav"
+  },
+  {
+   "id": "pile",
+   "text": "That Christmas, unanswered letters piled up on his desk.",
+   "after": 0.15,
+   "file": "pile.wav"
+  },
+  {
+   "id": "ask",
+   "text": "So he asked his friend, the painter John Horsley, for one picture he could send to everyone.",
+   "after": 0.2,
+   "file": "ask.wav"
+  },
+  {
+   "id": "design",
+   "text": "On the evening of December 17, Horsley brought his design.",
+   "say": "On the evening of December seventeenth, Horsley brought his design.",
+   "after": 0.2,
+   "file": "design.wav"
+  },
+  {
+   "id": "toast",
+   "text": "A family raising a toast, with people feeding and clothing the poor on each side.",
+   "after": 0.2,
+   "file": "toast.wav"
+  },
+  {
+   "id": "words",
+   "text": "And under it: A Merry Christmas and a Happy New Year to You.",
+   "after": 0.25,
+   "file": "words.wav"
+  },
+  {
+   "id": "print",
+   "text": "Cole had a thousand printed, each one colored by hand.",
+   "after": 0.15,
+   "file": "print.wav"
+  },
+  {
+   "id": "price",
+   "text": "The spares sold for a shilling each. Pricey for the time.",
+   "after": 0.2,
+   "file": "price.wav"
+  },
+  {
+   "id": "wine",
+   "text": "And some people were not pleased: a child in the picture was being handed a glass of wine.",
+   "after": 0.25,
+   "file": "wine.wav"
+  },
+  {
+   "id": "stuck",
+   "text": "But the idea stuck.",
+   "after": 0.2,
+   "file": "stuck.wav"
+  },
+  {
+   "id": "today",
+   "text": "Today, Britain alone buys around a billion Christmas cards a year.",
+   "after": 0.2,
+   "file": "today.wav"
+  },
+  {
+   "id": "loop",
+   "text": "All because one busy man couldn't keep up with his mail.",
+   "file": "loop.wav"
+  }
+ ]
+}

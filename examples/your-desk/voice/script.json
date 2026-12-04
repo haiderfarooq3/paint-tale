@@ -1,0 +1,24 @@
+{
+ "lead": 0.25,
+ "tail": 1.2,
+ "lines": [
+  {
+   "id": "you",
+   "text": "You are Henry Cole, and it is December 1843.",
+   "say": "You are Henry Cole, and it is December eighteen forty-three.",
+   "after": 0.3,
+   "file": "you.wav"
+  },
+  {
+   "id": "desk",
+   "text": "Your desk is buried in Christmas letters you have not answered.",
+   "after": 0.3,
+   "file": "desk.wav"
+  },
+  {
+   "id": "friend",
+   "text": "So you ask a painter friend for one picture you can send to everyone.",
+   "file": "friend.wav"
+  }
+ ]
+}

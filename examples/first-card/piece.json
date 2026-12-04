@@ -1,0 +1,1 @@
+{ "formats": ["9:16", "16:9"], "fps": 30, "preset": "storybook", "music": { "mood": "storybook", "bells": true, "key": 62, "bpm": 96, "seed": "card" }, "musicDb": -17 }

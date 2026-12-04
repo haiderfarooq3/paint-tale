@@ -1,0 +1,1 @@
+{ "title": "starter", "formats": ["9:16", "16:9"], "fps": 30, "preset": "storybook", "music": { "mood": "storybook", "seed": "starter" }, "musicDb": -17 }
