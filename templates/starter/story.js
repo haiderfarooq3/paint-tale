@@ -19,7 +19,7 @@ scenes.idea = (S) => { // a big prop close-up: a letter on a desk, the camera pu
   S.look('candle');
   S.draw((c) => { c.fillStyle = '#6e3c1e'; c.fillRect(-300, -300, 600, 600); core.TEXTURES.wood(c, core.rect(-300, -300, 600, 600), { amt: 0.7, scale: 0.6 }); }, { depth: 0.99 });
   S.prop('letterOpen', { x: 0, y: 12, w: 18, lines: ['Closing time,'], seed: 'idea' });
-  S.prop('quill', { x: 9, y: 8, rot: 60, len: 22, depth: 1.01 });
+  S.prop('quill', { x: 6, y: 9, rot: 40, len: 18, depth: 1.01 });
   S.subject([-10, -12, 10, 12], { name: 'letter' });
   S.cam.push({ x: 0, y: -1, from: 46, to: 38 });
 };
