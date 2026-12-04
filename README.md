@@ -6,6 +6,10 @@ Free and local. Frames are drawn with Canvas 2D in headless Chromium, the voice 
 
 Demo: [docs/demo.mp4](docs/demo.mp4), a 55 second Short made from `examples/first-card` (how the first Christmas card came about in London in 1843).
 
+Demo Short: [Why We Send Christmas Cards: London, 1843](https://youtube.com/shorts/gYvHpDtEquk) (public from December 10, 2026).
+
+Write-up: https://haiderfarooq.dev/blog/paint-tale-painted-storybook-videos-in-code
+
 ![Frames from the demo](docs/demo-frames.jpg)
 
 ## What's in it
