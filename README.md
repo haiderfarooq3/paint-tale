@@ -2,7 +2,7 @@
 
 Make warm, painted 2D story videos in code: period rooms and snowy streets in golden light, round-faced people with dot eyes, big close-ups of the object the story is about, a yellow place-and-year title at the top and bold white captions in the middle of the frame. It is a Claude Code skill: give Claude a real story, it checks the facts, writes the script, voices it, builds every shot in code and exports the MP4.
 
-Free and local. Frames are drawn with Canvas 2D in headless Chromium, the voice is Kokoro, word timing comes from whisper.cpp and ffmpeg encodes the result. No API keys, no image models, no stock art. One piece renders both a 9:16 Short and a 16:9 video.
+Free and local. Frames are drawn with Canvas 2D in headless Chromium, the voice is Phonon (or Kokoro), word timing comes from whisper.cpp and ffmpeg encodes the result. No API keys, no image models, no stock art. One piece renders both a 9:16 Short and a 16:9 video.
 
 Demo: [docs/demo.mp4](docs/demo.mp4), a 55 second Short made from `examples/first-card` (how the first Christmas card came about in London in 1843).
 
@@ -30,10 +30,11 @@ git clone https://github.com/haiderfarooq3/paint-tale ~/.claude/skills/paint-tal
 cd ~/.claude/skills/paint-tale
 npm install
 npx playwright install chromium
+node bin/paint-tale.mjs voice --setup
 node bin/paint-tale.mjs doctor
 ```
 
-`doctor` checks Node 18+, ffmpeg, Playwright + Chromium, whisper.cpp (`whisper-cli` and `ggml-base.en.bin` in `~/.cache/whisper/`) and Kokoro (`pip install kokoro-onnx soundfile`, plus `kokoro-v1.0.onnx` and `voices-v1.0.bin` in `~/.cache/kokoro/models` and `~/.cache/kokoro/voices`). It prints the fix for anything missing.
+`doctor` checks Node 18+, ffmpeg, Playwright + Chromium, whisper.cpp (`whisper-cli` and `ggml-base.en.bin` in `~/.cache/whisper/`) and the narrator, Phonon, which `voice --setup` installs once (free, about 100 MB with its model; it needs Python 3.9 or newer). It prints the fix for anything missing. The older Kokoro voices are optional: `pip install kokoro-onnx soundfile`, plus `kokoro-v1.0.onnx` and `voices-v1.0.bin` in `~/.cache/kokoro/models` and `~/.cache/kokoro/voices`.
 
 ## Use it
 
@@ -43,7 +44,7 @@ Ask Claude Code for a story ("make a 60 second paint-tale Short about how the pa
 PT="node ~/.claude/skills/paint-tale/bin/paint-tale.mjs"
 $PT new pieces/my-story                  # or: --from first-card for the full example
 # edit pieces/my-story/voice/script.json, then:
-$PT voice pieces/my-story --voice am_michael --speed 1.15
+$PT voice pieces/my-story                 # Phonon voice + whisper.cpp word times
 # write pieces/my-story/story.js (one scene per voice line), then:
 $PT still pieces/my-story shots sheet.png --scale 0.25 --cols 8
 $PT check pieces/my-story
@@ -53,11 +54,23 @@ $PT export pieces/my-story my-story-wide.mp4 --format 16:9
 
 `SKILL.md` has the full scene API (people, outfits, sets, props, textures, camera moves, titles, captions, presets) and `references/look-breakdown.md` explains what the look is made of.
 
+## The voice
+
+The narrator is [Phonon](https://huggingface.co/gradium/phonon-31m-en), a small open voice model that runs on your own CPU. It reads English only. The model and its voices are Apache 2.0, so you can use them in paid work too.
+
+- `Miles`: drops low and comes back up. For stories, twists, how things work
+- `Preston`: low, steady, clear. For facts, numbers, news, documentary
+- `Juniper` (the default here): a warm woman's voice. For gentle and personal stories
+- `Sterling`: a showman. For old newsreels, ads
+- `Micah`: bright and quick. For light, funny videos
+
+Pick one with `--voice Preston`, or put `"voice": "Preston"` at the top of `voice/script.json`. The older Kokoro voices still work: name one (`--voice am_michael`) or add `--engine kokoro`. A script that already names a Kokoro voice keeps it. A line that isn't in English goes to Kokoro too, which reads it with English sounds.
+
 ## Windows notes
 
 - Tested on a Windows 11 laptop (Intel Iris Xe, Node 26, Chromium from Playwright) from PowerShell. Frames render on the GPU through ANGLE (Direct3D 11): about 55 ms a frame with 3 workers, so a 55 second Short exports in about 2 minutes.
 - Put `whisper-cli.exe` (from a whisper.cpp release) and `ggml-base.en.bin` in `%USERPROFILE%\.cache\whisper\`, or set `WHISPER_CLI` and `WHISPER_MODEL`.
-- Set `KOKORO_PY` to a Python that has `kokoro-onnx` and `soundfile` if `python` on your PATH doesn't: `$env:KOKORO_PY = "C:/path/to/python.exe"`.
+- Set `KOKORO_PY` (only for the Kokoro voices) to a Python that has `kokoro-onnx` and `soundfile` if `python` on your PATH doesn't: `$env:KOKORO_PY = "C:/path/to/python.exe"`.
 - macOS and Linux should work the same way (same Node, Chromium and ffmpeg), but this release was only tested on Windows.
 
 ## How close it gets

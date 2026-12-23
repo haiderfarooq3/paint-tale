@@ -1,6 +1,6 @@
 ---
 name: "paint-tale"
-description: "Make a narrated 2D story video in a warm painted storybook look: rich period rooms and streets in golden light, round-faced people with dot eyes, big close-ups of the object the story is about, a yellow 'PLACE, YEAR' title at the top, bold white captions mid-frame and a slow push or pan on every shot. A second preset ('anime') gives expressive anime faces and small karaoke captions for 'your life as ...' stories. Free and local: Canvas 2D in headless Chromium, Kokoro voice, whisper.cpp word timing, ffmpeg. 9:16 and 16:9 from the same piece. Use when the user asks for a painted 2D history or invention story, a 'how X started' Short, a storybook-style explainer, or this painted storybook style."
+description: "Make a narrated 2D story video in a warm painted storybook look: rich period rooms and streets in golden light, round-faced people with dot eyes, big close-ups of the object the story is about, a yellow 'PLACE, YEAR' title at the top, bold white captions mid-frame and a slow push or pan on every shot. A second preset ('anime') gives expressive anime faces and small karaoke captions for 'your life as ...' stories. Free and local: Canvas 2D in headless Chromium, Phonon or Kokoro voice, whisper.cpp word timing, ffmpeg. 9:16 and 16:9 from the same piece. Use when the user asks for a painted 2D history or invention story, a 'how X started' Short, a storybook-style explainer, or this painted storybook style."
 argument-hint: "[story or topic] [9:16 | 16:9] [storybook | anime]"
 ---
 
@@ -17,8 +17,9 @@ Pieces live in the user's project, e.g. `<project>/pieces/<name>/`. Read `refere
 what the look is made of (pacing, shot mix, faces, light, title and caption placement).
 
 ## 0. Setup check
-`$PT doctor` checks Node, ffmpeg, Playwright + Chromium, whisper-cli + model and Kokoro (Python + model files), and prints
-the fix for anything missing. On Windows set `KOKORO_PY` to a Python that has `kokoro-onnx` and `soundfile` if `python`
+`$PT doctor` checks Node, ffmpeg, Playwright + Chromium, whisper-cli + model and the narrator, and prints the fix for
+anything missing. No Phonon yet? `$PT voice --setup` installs it once (free, Python 3.9 or newer). The older Kokoro voices are
+optional: set `KOKORO_PY` to a Python that has `kokoro-onnx` and `soundfile` if `python`
 on PATH doesn't.
 
 ## 1. Script (facts first)
@@ -29,16 +30,19 @@ on PATH doesn't.
 - Check every claim against a primary source (the patent, the object in a museum, a diary, a letter, an official record)
   and two reliable secondary sources. Keep the list next to the piece (`sources.md`) and in the video description. When
   sources disagree, use the safer claim or cut it.
-- Write digits in `text` (they show in the captions) and the spoken form in `say` when Kokoro would misread them:
+- Write digits in `text` (they show in the captions) and the spoken form in `say` when the narrator would misread them:
   `{ "id": "hook", "text": "In 1843, ...", "say": "In eighteen forty-three, ..." }`.
 - A line id can't be `voice`. Put the script in `voice/script.json`: `{ "lead": 0.25, "tail": 1.2, "lines": [{ "id": "hook", "text": "...", "after": 0.2 }] }`.
 
 ## 2. Voice + timing
 `$PT new <project>/pieces/<name>` copies the starter (`--from first-card` copies the full example). Edit the script, then
-`$PT voice <piece> [--voice am_michael] [--speed 1.15]`.
-- Kokoro writes one take per line, `voice.mjs` joins them, `align.mjs` times every word with whisper.cpp, line by line.
+`$PT voice <piece> [--voice Juniper] [--speed 1.1]`.
+- The narrator writes one take per line, `voice.mjs` joins them, `align.mjs` times every word with whisper.cpp, line by line.
 - Read the `align: N/M words heard` line (aim for 90%+). Re-voice lines that read faster than ~3.5 words a second at
   speed 1.0: `--speed 1.0 --only id1,id2`. Reword anything misheard.
+- **The narrator** is Phonon, a small voice model that runs on the CPU and reads English only. The default here is `Juniper` at speed 1.1: warm, for storybook stories. Others: `Miles` (drops low and comes back up: stories, twists, how things work), `Preston` (low, steady, clear: facts, numbers, news, documentary), `Sterling` (a showman: old newsreels, ads), `Micah` (bright and quick: light, funny videos). Pick one with `--voice`, or put `"voice": "Preston"` at the top of script.json; a line can have its own `"voice"` and `"speed"`.
+- **One line again:** `--only id1` keeps the voice of the lines around it, and `--seed 2` gives another reading. Put `"seed": 2` on that line in script.json to keep that reading when the whole script is read again.
+- **Kokoro** still reads when a script or `--voice` names a Kokoro voice (`am_michael`, `af_heart`, `bm_george` ...), with `--engine kokoro`, when a line isn't in English (Kokoro then reads it with English sounds), and when Phonon isn't installed.
 
 ## 3. Scenes
 Write `story.js` in the piece folder: `const { scenes, split, core, PROPS } = TALE;` then one
