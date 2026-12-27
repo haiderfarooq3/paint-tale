@@ -81,4 +81,4 @@ The look comes from studying painted storybook Shorts frame by frame: pacing, sh
 
 MIT licensed. Built on the engine of [toon-pov](https://github.com/haiderfarooq3/toon-pov) (MIT). Fonts: Poppins, IM Fell English and Pinyon Script, all under the SIL Open Font License (licence files in `engine/fonts`). See `NOTICE.md` for the open source tools it uses. The example's facts and sources are in `examples/first-card/sources.md`. Everything you see is drawn in code: no characters, logos, fonts, artwork or footage from anyone else.
 
-Want one made for your product or channel instead? [Pick a style and say what it's for](https://haiderfarooq.dev/content?style=paint-tale#start).
+Want one made for your product or channel instead? [Pick a style and say what it's for](https://haiderfarooq.dev/content?style=paint-tale#start). Or ask for [a style of your own](https://haiderfarooq.dev/content?style=own#start), as finished videos or as a skill like this one.
